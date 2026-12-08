@@ -99,7 +99,7 @@ export const Home: React.FC<HomeProps> = ({
   const featuredProjects = PROJECTS.slice(0, 4);
 
   return (
-    <div className="w-full">
+    <div className="ks-home">
       {/* ===================== HERO SECTION ===================== */}
       <section aria-label="Company Overview" className="ks-hero">
         {HERO_SLIDES.map((slide, idx) => (
@@ -109,7 +109,7 @@ export const Home: React.FC<HomeProps> = ({
               activeHeroSlide === idx ? 'ks-hero__slide--active' : 'ks-hero__slide--inactive'
             }`}
           >
-            <picture className="block w-full h-full">
+            <picture>
               <source srcSet={slide.webp} type="image/webp" />
               <img
                 src={slide.img}
@@ -168,12 +168,12 @@ export const Home: React.FC<HomeProps> = ({
       >
         <div className="corporate-container ks-stack">
           <div className="ks-section-head ks-section-head--row">
-            <div className="ks-section-head__copy">
+            <hgroup className="ks-section-head__copy">
               <span className="ks-kicker">Engineering Purpose · Feroke, Calicut</span>
               <h2 id="vision-mission-home-heading" className="ks-heading-lg">
                 Vision, Mission &amp; Core Values
               </h2>
-            </div>
+            </hgroup>
 
             <button
               type="button"
@@ -186,11 +186,11 @@ export const Home: React.FC<HomeProps> = ({
           </div>
 
           <div className="ks-grid-vision">
-            <article className="ks-card ks-card--accent-gold">
+            <article className="ks-card ks-card--accent-gold ks-card--vision">
               <div>
                 <div className="ks-card__head-row">
                   <h3 className="ks-kicker">Our Vision</h3>
-                  <span className="font-numeric text-xs text-[#343A24]">01</span>
+                  <span className="font-numeric ks-card__num">01</span>
                 </div>
                 <p className="ks-body-copy">
                   To be among Kerala&apos;s most trusted civil engineering and land surveying practices—recognized for structural reliability, clear planning, and enduring landmarks built on strong foundations.
@@ -199,11 +199,11 @@ export const Home: React.FC<HomeProps> = ({
               <p className="ks-card__note">Enduring Landmarks &amp; Trust</p>
             </article>
 
-            <article className="ks-card ks-card--accent-olive">
+            <article className="ks-card ks-card--accent-olive ks-card--mission">
               <div>
                 <div className="ks-card__head-row">
                   <h3 className="ks-kicker">Our Mission</h3>
-                  <span className="font-numeric text-xs text-[#343A24]">02</span>
+                  <span className="font-numeric ks-card__num">02</span>
                 </div>
                 <p className="ks-body-copy">
                   Excel in building construction and land surveying by applying practical engineering solutions, verified ground-truth measurements, and skilled workmanship across every phase.
@@ -212,23 +212,23 @@ export const Home: React.FC<HomeProps> = ({
               <p className="ks-card__note">Construction &amp; Precision Survey</p>
             </article>
 
-            <article className="ks-card ks-card--accent-gold">
+            <article className="ks-card ks-card--accent-gold ks-card--values">
               <div>
                 <div className="ks-card__head-row">
                   <h3 className="ks-kicker">Core Values</h3>
-                  <span className="font-numeric text-xs text-[#343A24]">03</span>
+                  <span className="font-numeric ks-card__num">03</span>
                 </div>
                 <ul className="ks-values-list">
                   <li className="ks-values-list__item">
-                    <Icon name="check-circle" className="ks-icon ks-icon--accent mt-0.5" />
+                    <Icon name="check-circle" className="ks-icon ks-icon--accent" />
                     <span>Structural quality, material discipline, and lasting client value.</span>
                   </li>
                   <li className="ks-values-list__item">
-                    <Icon name="check-circle" className="ks-icon ks-icon--accent mt-0.5" />
+                    <Icon name="check-circle" className="ks-icon ks-icon--accent" />
                     <span>Transparent, ethical coordination from survey to handover.</span>
                   </li>
                   <li className="ks-values-list__item">
-                    <Icon name="check-circle" className="ks-icon ks-icon--accent mt-0.5" />
+                    <Icon name="check-circle" className="ks-icon ks-icon--accent" />
                     <span>Strict compliance with approved drawings and site safety.</span>
                   </li>
                 </ul>
@@ -240,7 +240,7 @@ export const Home: React.FC<HomeProps> = ({
           <div className="ks-leaders-row">
             <article className="ks-leader-card">
               <figure className="ks-leader-portrait">
-                <picture className="block w-full h-full">
+                <picture>
                   <source srcSet={ceoPortraitWebp} type="image/webp" />
                   <img
                     src={ceoPortraitImg}
@@ -273,7 +273,7 @@ export const Home: React.FC<HomeProps> = ({
 
             <article className="ks-leader-card">
               <figure className="ks-leader-portrait">
-                <picture className="block w-full h-full">
+                <picture>
                   <source srcSet={managerPortraitWebp} type="image/webp" />
                   <img
                     src={managerPortraitImg}
@@ -309,20 +309,20 @@ export const Home: React.FC<HomeProps> = ({
       <section aria-labelledby="services-overview-heading" className="ks-section ks-section--white">
         <div className="corporate-container">
           <div className="ks-section-head">
-            <div className="ks-section-head__copy">
+            <hgroup className="ks-section-head__copy">
               <span className="ks-kicker">Core Practice Areas</span>
               <h2 id="services-overview-heading" className="ks-heading-lg">What We Do</h2>
               <p className="ks-lead">
                 We offer two integrated disciplines that ensure complete engineering control from initial site survey to structural civil execution.
               </p>
-            </div>
+            </hgroup>
           </div>
 
           <div className="ks-grid-2">
             {SERVICES.map((service) => (
               <article key={service.id} className="ks-card ks-card--ivory">
                 <figure className="ks-card__media">
-                  <picture className="block w-full h-full">
+                  <picture>
                     {service.thumbnailWebp && <source srcSet={service.thumbnailWebp} type="image/webp" />}
                     <img
                       src={service.image}
@@ -371,13 +371,13 @@ export const Home: React.FC<HomeProps> = ({
       <section aria-labelledby="featured-projects-heading" className="ks-section ks-section--ivory">
         <div className="corporate-container">
           <div className="ks-section-head ks-section-head--row">
-            <div className="ks-section-head__copy">
+            <hgroup className="ks-section-head__copy">
               <span className="ks-kicker">Selected Portfolio</span>
               <h2 id="featured-projects-heading" className="ks-heading-lg">Our Projects</h2>
               <p className="ks-lead">
                 Actual architectural proposals, commercial developments, residential villas, and verified civil subcontract works.
               </p>
-            </div>
+            </hgroup>
 
             <button
               type="button"
@@ -393,7 +393,7 @@ export const Home: React.FC<HomeProps> = ({
             {featuredProjects.map((project) => (
               <article key={project.id} className="ks-card ks-interactive-card">
                 <figure className="ks-card__media">
-                  <picture className="block w-full h-full">
+                  <picture>
                     {project.thumbnailWebp && <source srcSet={project.thumbnailWebp} type="image/webp" />}
                     <img
                       src={project.image}
@@ -415,7 +415,7 @@ export const Home: React.FC<HomeProps> = ({
                   <p className="ks-card__meta">
                     <span className="ks-card__type">{project.projectType}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="inline-flex items-center gap-1">
+                    <span className="ks-card__loc">
                       <Icon name="map-pin" className="ks-icon ks-icon--gold" />
                       {project.location}
                     </span>
@@ -425,7 +425,7 @@ export const Home: React.FC<HomeProps> = ({
 
                   <p className="ks-card__client">
                     <Icon name="user-check" className="ks-icon ks-icon--accent" />
-                    Client: {project.client.name}
+                    {`Client: ${project.client.name}`}
                   </p>
 
                   <p className="ks-body-copy ks-clamp-2">{project.description}</p>
@@ -455,7 +455,7 @@ export const Home: React.FC<HomeProps> = ({
       <section aria-labelledby="engineering-discipline-heading" className="ks-section ks-section--white">
         <div className="corporate-container">
           <div className="ks-section-head">
-            <div className="ks-section-head__copy">
+            <hgroup className="ks-section-head__copy">
               <span className="ks-kicker">Engineering Discipline</span>
               <h2 id="engineering-discipline-heading" className="ks-heading-lg">
                 Built on Planning. Driven by Precision.
@@ -463,14 +463,14 @@ export const Home: React.FC<HomeProps> = ({
               <p className="ks-lead">
                 Our approach is defined by engineering integrity, systematic documentation, and transparent coordination across every phase of your project.
               </p>
-            </div>
+            </hgroup>
           </div>
 
           <ol className="ks-grid-3">
             {ENGINEERING_PILLARS.map((item, idx) => (
               <li key={item.title}>
                 <article className="ks-pillar-card">
-                  <span className="ks-index-badge">0{idx + 1}</span>
+                  <span className="ks-index-badge">{`0${idx + 1}`}</span>
                   <h3 className="ks-heading-md">{item.title}</h3>
                   <p className="ks-body-copy">{item.description}</p>
                 </article>
@@ -513,13 +513,14 @@ export const Home: React.FC<HomeProps> = ({
               rel="noopener noreferrer"
               className="ks-btn ks-btn--ghost-light ks-btn--wide"
             >
-              WhatsApp: {COMPANY_INFO.displayWhatsApp}
+              {`WhatsApp: ${COMPANY_INFO.displayWhatsApp}`}
             </a>
           </div>
 
           <address className="ks-cta-meta">
             <a href={`tel:${COMPANY_INFO.phone}`}>
-              Call / WhatsApp: <strong className="font-numeric text-white">{COMPANY_INFO.displayPhone}</strong>
+              <span>Call / WhatsApp: </span>
+              <strong className="font-numeric">{COMPANY_INFO.displayPhone}</strong>
             </a>
             <span aria-hidden="true">·</span>
             <span>Office: Farook Hospital Complex, Feroke</span>

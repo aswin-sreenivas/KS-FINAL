@@ -28,10 +28,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div
-      onClick={onClose}
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/80 flex items-start justify-center p-4"
-    >
+    <div onClick={onClose} className="ks-modal-backdrop">
       <div
         ref={modalRef}
         role="dialog"
@@ -39,13 +36,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({
         aria-labelledby={titleId}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="relative my-auto w-full max-w-xl bg-[#F5F4EF] rounded-[3px] border border-[#292B27]/20 shadow-2xl overflow-hidden focus:outline-none"
+        className="ks-modal-panel ks-modal-panel--sm"
       >
-        <div className="flex items-center justify-between px-6 py-4 bg-[#343A24] text-white border-b border-[#C6A65B]/20">
+        <div className="ks-modal-header">
           <div>
-            <h3 id={titleId} className="font-heading text-lg sm:text-xl font-semibold text-white">
+            <h2 id={titleId} className="ks-modal-header__title">
               Direct WhatsApp Consultation
-            </h3>
+            </h2>
             <p className="ks-kicker ks-kicker--light ks-kicker--compact">
               K S Associates · Instant Engineering Brief
             </p>
@@ -60,7 +57,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
           </button>
         </div>
 
-        <div className="p-5 sm:p-6 max-h-[84vh] overflow-y-auto">
+        <div className="ks-modal-body">
           <WhatsAppDirectDesk defaultService={defaultService} variant="modal" />
         </div>
       </div>

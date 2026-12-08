@@ -4,7 +4,7 @@
  * K S Associates – Client Roster & Project Partnerships Showcase
  */
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { CLIENTS, PROJECTS, ClientItem, ProjectItem } from '../data/company';
 import { ServiceCategory } from '../types/app';
 import { Icon } from './Icon';
@@ -38,37 +38,21 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
   onOpenProjectModal,
   onOpenContactModal,
   variant = 'default',
-  bgClass = 'bg-white',
+  bgClass = 'ks-section--white',
 }) => {
   const [activeSector, setActiveSector] = useState<SectorFilter>('all');
   const [imageFailed, setImageFailed] = useState(false);
-  const [isHydrated, setIsHydrated] = useState(false);
-
-  useEffect(() => {
-    setIsHydrated(true);
-  }, []);
 
   const filteredClients = useMemo(() => {
     if (activeSector === 'all') return CLIENTS;
     return CLIENTS.filter((client) => client.sector === activeSector);
   }, [activeSector]);
 
-  const trackClients = useMemo(() => {
-    if (filteredClients.length === 0) return [];
-    if (filteredClients.length === 1) {
-      return [...filteredClients, ...filteredClients, ...filteredClients, ...filteredClients];
-    }
-    return filteredClients.length <= 3
-      ? [...filteredClients, ...filteredClients]
-      : filteredClients;
-  }, [filteredClients]);
-
   const findLinkedProject = (projectId?: string): ProjectItem | undefined => {
     if (!projectId) return undefined;
     return PROJECTS.find((p) => p.id === projectId);
   };
 
-  const renderPasses = isHydrated ? [0, 1] : [0];
   const isWhiteSection = bgClass === 'bg-white' || bgClass === 'ks-section--white';
 
   return (
@@ -79,9 +63,9 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
     >
       <div className="corporate-container ks-stack">
         {variant === 'default' ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
-              <div className="ks-section-head__copy">
+          <div className="ks-split-12 ks-split-12--stretch">
+            <div className="ks-col-6 ks-stack">
+              <hgroup className="ks-section-head__copy">
                 <span className="ks-kicker">Client Roster &amp; Engagements</span>
                 <h2 id="clients-heading" className="ks-heading-lg">
                   Trusted by Institutional, Commercial &amp; Residential Clients
@@ -89,38 +73,36 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
                 <p className="ks-lead">
                   From EPC structural subcontracts on public infrastructure and 350 km highway route surveys to custom villas and commercial complexes across Kerala, our engineering desk partners directly with clients from ground survey to handover.
                 </p>
-              </div>
+              </hgroup>
 
-              <div className="grid grid-cols-3 gap-4 pt-5 border-t border-[#292B27]/10">
+              <dl className="ks-stats-row">
                 <div>
-                  <div className="font-numeric text-2xl sm:text-3xl text-[#343A24]">{CLIENTS.length}+</div>
-                  <div className="ks-card__note">Featured Client Records</div>
+                  <dd className="font-numeric ks-stat-val">{`${CLIENTS.length}+`}</dd>
+                  <dt className="ks-card__note">Featured Client Records</dt>
                 </div>
                 <div>
-                  <div className="font-numeric text-2xl sm:text-3xl text-[#343A24]">350 km</div>
-                  <div className="ks-card__note">Survey Corridor Scope</div>
+                  <dd className="font-numeric ks-stat-val">350 km</dd>
+                  <dt className="ks-card__note">Survey Corridor Scope</dt>
                 </div>
                 <div>
-                  <div className="font-numeric text-2xl sm:text-3xl text-[#343A24]">10+ yrs</div>
-                  <div className="ks-card__note">Engineering Practice</div>
+                  <dd className="font-numeric ks-stat-val">10+ yrs</dd>
+                  <dt className="ks-card__note">Engineering Practice</dt>
                 </div>
-              </div>
+              </dl>
             </div>
 
-            <div className="lg:col-span-6">
-              <figure className="relative h-full min-h-[260px] rounded-[2px] overflow-hidden border border-[#292B27]/12 bg-[#242918]">
+            <div className="ks-col-6">
+              <figure className="ks-media-frame ks-media-frame--tall">
                 {imageFailed ? (
-                  <div className="w-full h-full min-h-[260px] flex flex-col items-center justify-center p-8 text-center text-white space-y-3">
+                  <div className="ks-media-fallback">
                     <Icon name="compass" className="ks-icon ks-icon--xl ks-icon--gold" />
-                    <p className="text-sm font-heading font-semibold">
-                      Direct Client &amp; Engineering Coordination
-                    </p>
-                    <p className="text-xs text-white/75 max-w-sm">
+                    <p className="ks-leader__name">Direct Client &amp; Engineering Coordination</p>
+                    <p className="ks-leader__bio">
                       Site review, floor plan validation, and RCC execution oversight across Kozhikode and Malappuram.
                     </p>
                   </div>
                 ) : (
-                  <picture className="block w-full h-full">
+                  <picture>
                     <source srcSet={clientHandoverWebp} type="image/webp" />
                     <img
                       src={clientHandoverImg}
@@ -143,7 +125,7 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
           </div>
         ) : (
           <div className="ks-section-head">
-            <div className="ks-section-head__copy">
+            <hgroup className="ks-section-head__copy">
               <span className="ks-kicker">Client Roster &amp; Engagements</span>
               <h2 id="clients-heading" className="ks-heading-lg">
                 Client Names &amp; Project Details
@@ -151,7 +133,7 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
               <p className="ks-lead">
                 Verified institutional contractors, commercial developers, infrastructure partners, and residential clients served by K S Associates.
               </p>
-            </div>
+            </hgroup>
           </div>
         )}
 
@@ -174,108 +156,84 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
                 onClick={() => setActiveSector(tab.id)}
                 className={`ks-tab-btn ${isActive ? 'ks-tab-btn--active' : ''}`}
               >
-                {tab.label}
-                <span className="ks-tab-count">({count})</span>
+                <span>{tab.label}</span>
+                <span className="ks-tab-count">{`(${count})`}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="marquee-viewport" aria-label="Client roster continuous showcase">
-          <div
-            aria-hidden="true"
-            className={`ks-fade-edge ${isWhiteSection ? 'ks-fade-edge--left-white' : 'ks-fade-edge--left'}`}
-          />
-          <div
-            aria-hidden="true"
-            className={`ks-fade-edge ${isWhiteSection ? 'ks-fade-edge--right-white' : 'ks-fade-edge--right'}`}
-          />
-
-          <div key={activeSector} className={isHydrated ? 'marquee-track-slow' : 'flex'}>
-            {renderPasses.map((passIndex) => {
-              const isDuplicatePass = passIndex === 1;
+        <div className="ks-showcase-viewport" aria-label="Client roster showcase">
+          <div className="ks-showcase-track">
+            {filteredClients.map((client, itemIdx) => {
+              const linkedProject = findLinkedProject(client.linkedProjectId);
+              const displayIndex = String(itemIdx + 1).padStart(2, '0');
               return (
-                <div key={passIndex} aria-hidden={isDuplicatePass} className="ks-marquee-group">
-                  {trackClients.map((client, itemIdx) => {
-                    const linkedProject = findLinkedProject(client.linkedProjectId);
-                    const isHiddenFromTab = isDuplicatePass || itemIdx >= filteredClients.length;
-                    const displayIndex = (itemIdx % filteredClients.length) + 1;
-                    return (
-                      <article
-                        key={`${passIndex}-${itemIdx}-${client.id}`}
-                        aria-hidden={isHiddenFromTab}
-                        className={`marquee-card ks-card ks-marquee-item ${
-                          isWhiteSection ? 'ks-card--ivory' : ''
-                        }`}
+                <article
+                  key={client.id}
+                  className={`ks-card ks-showcase-card ${isWhiteSection ? 'ks-card--ivory' : ''}`}
+                >
+                  <div className="ks-card__body">
+                    <div className="ks-card__head-row">
+                      <span className="ks-card__type">
+                        <strong className="font-numeric ks-card__num">{`${displayIndex} `}</strong>
+                        {client.sector}
+                      </span>
+                      <span className="ks-card__note">{client.status}</span>
+                    </div>
+
+                    <h3 className="ks-card__title ks-clamp-2">{client.clientName}</h3>
+
+                    <p className="ks-card__meta">
+                      <span className="ks-card__loc">
+                        <Icon name="user-check" className="ks-icon ks-icon--accent" />
+                        {client.contactPerson}
+                      </span>
+                      <span className="ks-card__loc">
+                        <Icon name="map-pin" className="ks-icon ks-icon--accent" />
+                        {client.location}
+                      </span>
+                    </p>
+
+                    <div className="ks-client-scope-box">
+                      <p className="ks-client-scope-box__title">
+                        <Icon name="building" className="ks-icon ks-icon--gold" />
+                        <span className="ks-truncate">{client.projectTitle}</span>
+                      </p>
+                      <p className="font-numeric ks-client-scope-box__metric ks-truncate">
+                        {client.deliverableMetric}
+                      </p>
+                    </div>
+
+                    <p className="ks-body-copy ks-clamp-2">{client.details}</p>
+                  </div>
+
+                  <div className="ks-card__footer">
+                    {linkedProject && onOpenProjectModal ? (
+                      <button
+                        type="button"
+                        onClick={() => onOpenProjectModal(linkedProject)}
+                        className="ks-link-action"
                       >
-                        <div className="ks-card__body">
-                          <div className="ks-card__head-row">
-                            <span className="ks-card__type">
-                              <strong className="font-numeric text-[#343A24] mr-2">
-                                {String(displayIndex).padStart(2, '0')}
-                              </strong>
-                              {client.sector}
-                            </span>
-                            <span className="ks-card__note">{client.status}</span>
-                          </div>
+                        <span>Inspect Drawings</span>
+                        <Icon name="arrow-right" />
+                      </button>
+                    ) : (
+                      <span className="ks-card__note">Client Record</span>
+                    )}
 
-                          <h3 className="ks-card__title ks-clamp-2">{client.clientName}</h3>
-
-                          <p className="ks-card__meta">
-                            <span className="inline-flex items-center gap-1">
-                              <Icon name="user-check" className="ks-icon ks-icon--accent" />
-                              {client.contactPerson}
-                            </span>
-                            <span className="inline-flex items-center gap-1">
-                              <Icon name="map-pin" className="ks-icon ks-icon--accent" />
-                              {client.location}
-                            </span>
-                          </p>
-
-                          <div className="p-3 bg-[#F5F4EF]/70 rounded-[2px] border border-[#292B27]/10 text-xs">
-                            <p className="flex items-center gap-1.5 font-semibold text-[#343A24]">
-                              <Icon name="building" className="ks-icon ks-icon--gold" />
-                              <span className="truncate">{client.projectTitle}</span>
-                            </p>
-                            <p className="font-numeric text-[#9B7E38] text-[11px] truncate">
-                              {client.deliverableMetric}
-                            </p>
-                          </div>
-
-                          <p className="ks-body-copy ks-clamp-2">{client.details}</p>
-                        </div>
-
-                        <div className="ks-card__footer">
-                          {linkedProject && onOpenProjectModal ? (
-                            <button
-                              type="button"
-                              tabIndex={isHiddenFromTab ? -1 : undefined}
-                              onClick={() => onOpenProjectModal(linkedProject)}
-                              className="ks-link-action"
-                            >
-                              Inspect Drawings
-                              <Icon name="arrow-right" />
-                            </button>
-                          ) : (
-                            <span className="ks-card__note">Client Record</span>
-                          )}
-
-                          {onOpenContactModal && (
-                            <button
-                              type="button"
-                              tabIndex={isHiddenFromTab ? -1 : undefined}
-                              onClick={() => onOpenContactModal(SERVICE_MAP[client.serviceLine])}
-                              className="ks-link-action ks-link-action--gold"
-                            >
-                              Enquire
-                              <Icon name="arrow-up-right" />
-                            </button>
-                          )}
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
+                    {onOpenContactModal && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenContactModal(SERVICE_MAP[client.serviceLine])}
+                        className="ks-link-action ks-link-action--gold"
+                      >
+                        <span>Enquire</span>
+                        <Icon name="arrow-up-right" />
+                      </button>
+                    )}
+                  </div>
+                </article>
               );
             })}
           </div>

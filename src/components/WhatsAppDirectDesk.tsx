@@ -151,11 +151,11 @@ export const WhatsAppDirectDesk: React.FC<WhatsAppDirectDeskProps> = ({
           value={details}
           onChange={(e) => setDetails(e.target.value)}
           placeholder="Share plot extent, proposed built-up area, survey scope, or construction requirements..."
-          className="ks-input resize-y"
+          className="ks-input ks-input--textarea"
         />
       </div>
 
-      <div className={`flex flex-col ${variant === 'page' ? 'sm:flex-row' : ''} gap-3 pt-1`}>
+      <div className={`ks-form-actions ${variant === 'page' ? 'ks-form-actions--row' : ''}`}>
         <a
           href={whatsappUrl}
           target="_blank"

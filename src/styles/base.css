@@ -1,0 +1,161 @@
+/**
+ * K S Associates – Base Reset, Accessibility & Typography Rules
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  background-color: var(--ks-ivory);
+  color: var(--ks-charcoal);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ks-ivory);
+  color: var(--ks-charcoal);
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+img, svg, picture, iframe {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.015em;
+}
+
+.font-numeric,
+.font-mono,
+[data-numeric] {
+  font-family: var(--font-numeric);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-fancy-entry {
+  font-family: var(--font-fancy);
+  letter-spacing: 0.02em;
+}
+
+.ks-body ::selection {
+  background-color: var(--ks-gold);
+  color: var(--ks-olive);
+}
+
+/* Visually Hidden Utility for Screen Readers */
+.ks-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Keyboard Skip Link */
+.ks-skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.ks-skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  width: auto;
+  height: auto;
+  clip: auto;
+  z-index: 70;
+  padding: 0.625rem 1rem;
+  background-color: var(--ks-gold);
+  color: var(--ks-charcoal);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: var(--ks-radius-md);
+  box-shadow: var(--ks-shadow-md);
+  outline: 2px solid var(--ks-olive);
+}
+
+/* Picture Containers */
+figure picture,
+.ks-hero__slide picture,
+.ks-leader-portrait picture,
+.ks-media-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Functional Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ks-ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ks-ink-faint);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ks-olive);
+}
+
+@media print {
+  .ks-navbar,
+  .ks-wa-float,
+  .ks-back-top,
+  .ks-skip-link {
+    display: none !important;
+  }
+}

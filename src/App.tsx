@@ -284,7 +284,7 @@ export default function App() {
             return (
               <Suspense
                 fallback={
-                  <div className="min-h-[85vh] pt-40 pb-24 text-center text-xs uppercase tracking-widest text-[#595B53]">
+                  <div className="ks-route-fallback">
                     Loading Section...
                   </div>
                 }

@@ -26,6 +26,13 @@ const CATEGORY_TABS: ReadonlyArray<{ id: CategoryFilter; label: string }> = [
   { id: 'survey', label: 'Road & Site Surveys' },
 ];
 
+const STATUS_DOT_CLASS: Record<ProjectItem['status'], string> = {
+  Completed: 'ks-status-dot ks-status-dot--completed',
+  Ongoing: 'ks-status-dot ks-status-dot--ongoing',
+  Upcoming: 'ks-status-dot ks-status-dot--upcoming',
+  Proposed: 'ks-status-dot',
+};
+
 export const Projects: React.FC<ProjectsProps> = ({
   onOpenProjectModal,
   onOpenContactModal,
@@ -57,22 +64,26 @@ export const Projects: React.FC<ProjectsProps> = ({
 
   return (
     <div className="ks-page-wrap">
-      <section className="ks-page-header mb-12">
+      <section
+        className="ks-page-header ks-page-header--compact-gap"
+        aria-labelledby="projects-hero-heading"
+      >
         <div className="corporate-container">
-          <div className="ks-page-header__inner">
+          <hgroup className="ks-page-header__inner">
             <span className="ks-kicker ks-kicker--light">Architectural Drawings &amp; Civil Works</span>
-            <h1 className="ks-page-header__title">Projects &amp; Portfolio</h1>
+            <h1 id="projects-hero-heading" className="ks-page-header__title">
+              Projects &amp; Portfolio
+            </h1>
             <p className="ks-page-header__desc">
               Explore our commercial developments, residential villas, land surveying assignments, and documented civil subcontract works.
             </p>
-          </div>
+          </hgroup>
         </div>
       </section>
 
-      <div className="corporate-container space-y-12">
-        {/* Interactive Filter Bars — Horizontally scrollable on narrow viewports */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#292B27]/10">
-          {/* Category Filter */}
+      <div className="corporate-container ks-stack">
+        {/* Interactive Filter Bars */}
+        <div className="ks-filter-toolbar">
           <div
             role="group"
             aria-label="Filter projects by category"
@@ -94,15 +105,12 @@ export const Projects: React.FC<ProjectsProps> = ({
             })}
           </div>
 
-          {/* Status Filter */}
-          <div className="flex items-center gap-2 text-xs shrink-0">
-            <span className="text-[#595B53] uppercase font-semibold tracking-wider text-[11px]">
-              Status:
-            </span>
+          <div className="ks-status-filter">
+            <span className="ks-status-filter__label">Status:</span>
             <div
               role="group"
               aria-label="Filter projects by status"
-              className="flex items-center gap-1 bg-[#ECEAE2] p-1 rounded-[3px] border border-[#292B27]/8 overflow-x-auto"
+              className="ks-status-pills"
             >
               {(['all', 'Ongoing', 'Upcoming', 'Completed', 'Proposed'] as const).map((status) => (
                 <button
@@ -110,15 +118,13 @@ export const Projects: React.FC<ProjectsProps> = ({
                   type="button"
                   aria-pressed={statusFilter === status}
                   onClick={() => setStatusFilter(status)}
-                  className={`shrink-0 min-h-[44px] px-3 py-2 rounded-[2px] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24] ${
-                    statusFilter === status
-                      ? 'bg-white text-[#292B27] font-semibold shadow-xs'
-                      : 'text-[#595B53] hover:text-[#292B27]'
+                  className={`ks-status-btn ${
+                    statusFilter === status ? 'ks-status-btn--active' : ''
                   }`}
                 >
                   {status === 'all' ? (
                     <>
-                      All (<span className="font-numeric font-bold">{PROJECTS.length}</span>)
+                      All (<span className="font-numeric">{PROJECTS.length}</span>)
                     </>
                   ) : (
                     status
@@ -131,11 +137,11 @@ export const Projects: React.FC<ProjectsProps> = ({
 
         {/* Portfolio Grid or Empty Filter State */}
         {filteredProjects.length === 0 ? (
-          <div className="p-10 bg-white rounded-[2px] border border-[#292B27]/10 text-center space-y-3">
-            <p className="text-sm font-medium text-[#343A24]">
+          <div className="ks-empty-state">
+            <p className="ks-heading-md">
               No projects match the selected category and status combination.
             </p>
-            <p className="text-xs text-[#595B53]">
+            <p className="ks-body-copy">
               Reset filters to inspect all architectural proposals and documented projects.
             </p>
             <button
@@ -144,56 +150,38 @@ export const Projects: React.FC<ProjectsProps> = ({
                 setActiveFilter('all');
                 setStatusFilter('all');
               }}
-              className="ks-btn ks-btn--olive mt-1"
+              className="ks-btn ks-btn--olive"
             >
               Show All Projects
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="ks-grid-3">
             {filteredProjects.map((project) => (
               <article
                 key={project.id}
-                className="ks-card ks-interactive-card group"
+                className="ks-card ks-interactive-card"
               >
                 <div>
-                  {/* Image Showcase or Clean Blueprint Placeholder */}
                   {project.hasBlueprintPlaceholder ? (
-                    <div className="relative aspect-[16/10] overflow-hidden bg-[#242918] flex flex-col items-center justify-center text-center p-5 text-white">
-                      <svg
-                        aria-hidden="true"
-                        className="absolute inset-0 w-full h-full opacity-15 pointer-events-none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <defs>
-                          <pattern
-                            id={`card-blueprint-${project.id}`}
-                            width="24"
-                            height="24"
-                            patternUnits="userSpaceOnUse"
-                          >
-                            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#C6A65B" strokeWidth="0.7" />
-                          </pattern>
-                        </defs>
-                        <rect width="100%" height="100%" fill={`url(#card-blueprint-${project.id})`} />
-                      </svg>
-                      <div className="relative z-10 flex flex-col items-center space-y-2">
-                        <div className="w-10 h-10 rounded-[2px] bg-[#343A24] border border-[#C6A65B]/45 flex items-center justify-center text-[#C6A65B]">
+                    <div className="ks-blueprint-card-media">
+                      <div className="ks-blueprint-card-media__inner">
+                        <div className="ks-blueprint-card-media__icon">
                           <Icon name="compass" className="ks-icon ks-icon--lg" />
                         </div>
-                        <span className="text-xs font-semibold text-white tracking-wide">
+                        <span className="ks-blueprint-card-media__label">
                           Plans available on request
                         </span>
                       </div>
 
                       <div className="ks-card__badge">
-                        <span className="ks-status-dot" />
+                        <span className="ks-status-dot" aria-hidden="true" />
                         <span>{project.status}</span>
                       </div>
                     </div>
                   ) : (
-                    <div className="ks-card__media">
-                      <picture className="block w-full h-full">
+                    <figure className="ks-card__media">
+                      <picture>
                         {project.thumbnailWebp && (
                           <source srcSet={project.thumbnailWebp} type="image/webp" />
                         )}
@@ -208,48 +196,38 @@ export const Projects: React.FC<ProjectsProps> = ({
                         />
                       </picture>
 
-                      <div className="ks-card__badge">
-                        <span
-                          className={`ks-status-dot ${
-                            project.status === 'Completed'
-                              ? 'ks-status-dot--completed'
-                              : project.status === 'Ongoing'
-                                ? 'ks-status-dot--ongoing'
-                                : project.status === 'Upcoming'
-                                  ? 'ks-status-dot--upcoming'
-                                  : ''
-                          }`}
-                        />
+                      <figcaption className="ks-card__badge">
+                        <span className={STATUS_DOT_CLASS[project.status]} aria-hidden="true" />
                         <span>{project.status}</span>
-                      </div>
+                      </figcaption>
 
-                      <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center">
-                        <span className="px-3.5 py-1.5 bg-[#343A24] text-[#C6A65B] rounded-[2px] text-xs font-semibold uppercase tracking-wider flex items-center gap-2 border border-[#C6A65B]/40">
+                      <div className="ks-card-hover-overlay" aria-hidden="true">
+                        <span className="ks-card-hover-pill">
                           <Icon name="eye" />
                           <span>Inspect Details</span>
                         </span>
                       </div>
-                    </div>
+                    </figure>
                   )}
 
                   <div className="ks-card__body">
-                    <div className="ks-card__meta">
+                    <p className="ks-card__meta">
                       <span className="ks-card__type">{project.projectType}</span>
                       <span aria-hidden="true">·</span>
-                      <span className="flex items-center gap-1 truncate">
+                      <span className="ks-card__loc">
                         <Icon name="map-pin" className="ks-icon ks-icon--gold" />
-                        {project.location}
+                        <span className="ks-truncate">{project.location}</span>
                       </span>
-                    </div>
+                    </p>
 
                     <h2 className="ks-card__title">{project.title}</h2>
 
-                    <div className="ks-card__client">
+                    <p className="ks-card__client">
                       <Icon name="user-check" className="ks-icon ks-icon--accent" />
                       <span>{project.client.name}</span>
                       <span aria-hidden="true">·</span>
                       <span className="ks-card__note">{project.client.sector}</span>
-                    </div>
+                    </p>
 
                     <p className="ks-body-copy ks-clamp-3">{project.description}</p>
                   </div>
@@ -259,8 +237,8 @@ export const Projects: React.FC<ProjectsProps> = ({
                   {project.hasBlueprintPlaceholder ? (
                     <span className="ks-card__note">Plans available on request</span>
                   ) : project.totalArea ? (
-                    <span className="font-numeric text-[#4A4D46] text-[11px]">
-                      Built-up: <strong className="text-[#292B27] font-bold">{project.totalArea}</strong>
+                    <span className="font-numeric ks-card__note">
+                      Built-up: <strong className="ks-card__num">{project.totalArea}</strong>
                     </span>
                   ) : (
                     <span className="ks-card__note">
@@ -277,9 +255,9 @@ export const Projects: React.FC<ProjectsProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenProjectModal(project)}
-                        className="sr-only ks-stretched-trigger"
+                        className="ks-sr-only ks-stretched-trigger"
                       >
-                        Inspect drawings for {project.title}
+                        {`Inspect drawings for ${project.title}`}
                       </button>
                       <button
                         type="button"
@@ -290,7 +268,7 @@ export const Projects: React.FC<ProjectsProps> = ({
                             onOpenContactModal();
                           }
                         }}
-                        className="ks-link-action relative z-10"
+                        className="ks-link-action ks-link-action--front"
                       >
                         Request Plans
                         <Icon name="arrow-right" />
@@ -312,17 +290,17 @@ export const Projects: React.FC<ProjectsProps> = ({
           </div>
         )}
 
-        <section className="p-6 sm:p-8 bg-white rounded-[2px] border border-[#292B27]/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-1.5 max-w-2xl">
-            <div className="flex items-center gap-2 ks-kicker">
+        <section className="ks-cert-callout" aria-labelledby="projects-cert-heading">
+          <div className="ks-section-head__copy">
+            <span className="ks-kicker ks-kicker--inline">
               <Icon name="shield-check" className="ks-icon ks-icon--md ks-icon--gold" />
-              <span>Documented Subcontract Certification</span>
-            </div>
-            <h2 className="ks-heading-md">
+              Documented Subcontract Certification
+            </span>
+            <h2 id="projects-cert-heading" className="ks-heading-md">
               Government ITI Building SC Development, Tuneri
             </h2>
             <p className="ks-body-copy">
-              Certificate dated {CREDENTIALS_DATA.certificate.issueDate} issued by {CREDENTIALS_DATA.certificate.issuer} records K S Associates&apos; subcontract execution of RCC foundations, columns, beams, and slabs in compliance with approved drawings.
+              {`Certificate dated ${CREDENTIALS_DATA.certificate.issueDate} issued by ${CREDENTIALS_DATA.certificate.issuer} records K S Associates' subcontract execution of RCC foundations, columns, beams, and slabs in compliance with approved drawings.`}
             </p>
           </div>
           <button type="button" onClick={onOpenContactModal} className="ks-btn ks-btn--olive">

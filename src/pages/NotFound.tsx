@@ -25,31 +25,35 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate }) => {
 
   return (
     <div className="ks-page-wrap">
-      <section className="ks-page-header">
+      <section className="ks-page-header" aria-labelledby="notfound-title">
         <div className="corporate-container">
-          <div className="ks-page-header__inner">
-            <span className="ks-kicker ks-kicker--light inline-flex items-center gap-2">
+          <hgroup className="ks-page-header__inner">
+            <span className="ks-kicker ks-kicker--inline ks-kicker--light">
               <Icon name="compass" className="ks-icon ks-icon--md ks-icon--gold" />
               Error 404 · Route Unavailable
             </span>
-            <h1 className="ks-page-header__title">Page Not Found</h1>
+            <h1 id="notfound-title" className="ks-page-header__title">
+              Page Not Found
+            </h1>
             <p className="ks-page-header__desc">
               The page or project link you requested could not be found on K S Associates.
             </p>
-          </div>
+          </hgroup>
         </div>
       </section>
 
       <div className="corporate-container">
-        <section className="max-w-2xl ks-card p-8 sm:p-10 space-y-6">
+        <section className="ks-card ks-notfound-card" aria-labelledby="notfound-next-heading">
           <div className="ks-stack-sm">
-            <h2 className="ks-heading-md">Where would you like to go next?</h2>
+            <h2 id="notfound-next-heading" className="ks-heading-md">
+              Where would you like to go next?
+            </h2>
             <p className="ks-lead">
               The URL may have changed or been mistyped. Return to our homepage to explore our construction and land surveying services, or reach our engineering office directly.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 pt-2">
+          <nav className="ks-notfound-actions" aria-label="Recovery navigation">
             <a
               href={getRoutePath('home')}
               onClick={(e) => handleLinkClick(e, 'home')}
@@ -64,7 +68,7 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate }) => {
               onClick={(e) => handleLinkClick(e, 'contact')}
               className="ks-btn ks-btn--subtle"
             >
-              <Icon name="mail" className="ks-icon ks-icon--md ks-icon--gold" />
+              <Icon name="mail" className="ks-icon ks-icon--md ks-icon--accent" />
               Contact Our Office
             </a>
 
@@ -76,7 +80,7 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate }) => {
               <Icon name="arrow-left" className="ks-icon ks-icon--md" />
               View Projects
             </a>
-          </div>
+          </nav>
         </section>
       </div>
     </div>

@@ -33,14 +33,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div>
             <Logo variant="light" size="md" showTagline={true} />
             <p className="ks-footer-about">
-              {COMPANY_INFO.name} delivers multidisciplinary civil engineering, precision land surveying,
-              and building construction solutions across Kerala, grounded in meticulous planning,
-              structural integrity, and quality execution.
+              {`${COMPANY_INFO.name} delivers multidisciplinary civil engineering, precision land surveying, and building construction solutions across Kerala, grounded in meticulous planning, structural integrity, and quality execution.`}
             </p>
           </div>
 
           <section aria-label="Services Links">
-            <p className="ks-footer-heading">Primary Services</p>
+            <h2 className="ks-footer-heading">Primary Services</h2>
             <ul className="ks-footer-list">
               {SERVICES.map((s) => (
                 <li key={s.id}>
@@ -58,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     }}
                     className="ks-footer-link"
                   >
-                    <strong className="font-numeric text-[#C6A65B]">{s.number}</strong>
+                    <strong className="font-numeric ks-footer-num">{s.number}</strong>
                     {s.title}
                   </a>
                 </li>
@@ -86,7 +84,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </section>
 
           <nav aria-label="Footer Navigation">
-            <p className="ks-footer-heading">Navigation</p>
+            <h2 className="ks-footer-heading">Navigation</h2>
             <ul className="ks-footer-list">
               {FOOTER_NAV_ITEMS.map((item) => (
                 <li key={item.id}>
@@ -111,8 +109,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </nav>
 
-          <div>
-            <p className="ks-footer-heading">Office</p>
+          <section aria-label="Office Contact Details">
+            <h2 className="ks-footer-heading">Office</h2>
             <address className="ks-footer-addr">
               <a
                 href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
@@ -122,16 +120,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 rel="noopener noreferrer"
                 className="ks-footer-contact-item"
               >
-                <Icon name="whatsapp" className="ks-icon ks-icon--md text-[#25D366]" />
+                <Icon name="whatsapp" className="ks-icon ks-icon--md ks-icon--wa" />
                 <span>
                   <span className="ks-footer-label">WhatsApp</span>
-                  <strong className="font-numeric text-[#25D366]">{COMPANY_INFO.displayWhatsApp}</strong>
+                  <strong className="font-numeric ks-footer-wa">{COMPANY_INFO.displayWhatsApp}</strong>
                 </span>
               </a>
 
               <a href={`mailto:${COMPANY_INFO.email}`} className="ks-footer-contact-item">
                 <Icon name="mail" className="ks-icon ks-icon--gold" />
-                <span className="break-all">
+                <span className="ks-footer-email-text">
                   <span className="ks-footer-label">Email</span>
                   {COMPANY_INFO.email}
                 </span>
@@ -141,28 +139,31 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <Icon name="map-pin" className="ks-icon ks-icon--gold" />
                 <p>
                   <span className="ks-footer-label">Address</span>
-                  {COMPANY_INFO.address.line1}, {COMPANY_INFO.address.landmark}
+                  {`${COMPANY_INFO.address.line1}, ${COMPANY_INFO.address.landmark}`}
                   <br />
-                  {COMPANY_INFO.address.postOffice}, {COMPANY_INFO.address.city} – {COMPANY_INFO.address.pincode}
+                  {`${COMPANY_INFO.address.postOffice}, ${COMPANY_INFO.address.city} – ${COMPANY_INFO.address.pincode}`}
                   <br />
-                  {COMPANY_INFO.address.state}, {COMPANY_INFO.address.country}
+                  {`${COMPANY_INFO.address.state}, ${COMPANY_INFO.address.country}`}
                 </p>
               </div>
             </address>
-          </div>
+          </section>
         </div>
 
         <div className="ks-footer-bottom">
           <p>
-            © {currentYear} <strong className="text-white">K S Associates</strong>. All rights reserved. Engineering Construction &amp; Surveying.
+            {`© ${currentYear} `}
+            <strong className="ks-footer-brand-strong">K S Associates</strong>
+            {`. All rights reserved. Engineering Construction & Surveying.`}
           </p>
           <p className="ks-footer-legal">
-            <span>GSTIN: {COMPANY_INFO.gstin}</span>
+            <span>{`GSTIN: ${COMPANY_INFO.gstin}`}</span>
             <span aria-hidden="true">·</span>
             <span>Feroke, Calicut, Kerala</span>
             <span aria-hidden="true">·</span>
             <span>
-              Website built by <strong className="text-[#C6A65B]">ShadowStack.web</strong>
+              {'Website built by '}
+              <strong className="ks-footer-credit">ShadowStack.web</strong>
             </span>
           </p>
         </div>

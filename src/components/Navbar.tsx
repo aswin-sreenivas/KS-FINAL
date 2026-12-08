@@ -122,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {isMobileMenuOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 md:hidden"
+          className="ks-drawer-backdrop"
           onClick={closeMobileMenu}
         >
           <div
@@ -133,10 +133,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label="Mobile Navigation"
             tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
-            className="fixed top-0 right-0 w-[85%] max-w-sm h-full bg-[#343A24] text-white p-6 shadow-xl flex flex-col justify-between border-l border-[#C6A65B]/20 overflow-y-auto focus:outline-none"
+            className="ks-drawer"
           >
             <div>
-              <div className="flex justify-between items-center mb-6 pb-4 border-b border-white/10">
+              <div className="ks-drawer__header">
                 <Logo variant="light" size="sm" showTagline={false} />
                 <button
                   type="button"
@@ -148,7 +148,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
               </div>
 
-              <nav aria-label="Mobile Menu Links" className="space-y-1">
+              <nav aria-label="Mobile Menu Links" className="ks-drawer__nav">
                 {NAV_LINKS.map((link) => {
                   const isActive = currentPage === link.id;
                   return (
@@ -160,11 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         handleNavClick(link.id);
                       }}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`min-h-[44px] flex items-center w-full text-left text-base font-heading py-3 transition-colors border-b border-white/5 ${
-                        isActive
-                          ? 'text-[#C6A65B] font-semibold pl-3 border-l-2 border-l-[#C6A65B]'
-                          : 'text-white/90 hover:text-white'
-                      }`}
+                      className={`ks-drawer__link ${isActive ? 'ks-drawer__link--active' : ''}`}
                     >
                       {link.label}
                     </a>
@@ -173,18 +169,23 @@ export const Navbar: React.FC<NavbarProps> = ({
               </nav>
             </div>
 
-            <div className="pt-6 border-t border-white/10 space-y-3 text-xs text-white/80">
+            <div className="ks-drawer__footer">
               <p>
-                <strong className="text-white block mb-0.5">Office Location:</strong>
-                {COMPANY_INFO.address.line1}, {COMPANY_INFO.address.landmark}
+                <strong className="ks-drawer__office-label">Office Location:</strong>
+                {`${COMPANY_INFO.address.line1}, ${COMPANY_INFO.address.landmark}`}
                 <br />
-                {COMPANY_INFO.address.city} – {COMPANY_INFO.address.pincode}
+                {`${COMPANY_INFO.address.city} – ${COMPANY_INFO.address.pincode}`}
               </p>
 
-              <div className="space-y-1">
-                <a href={`tel:${COMPANY_INFO.phone}`} className="min-h-[44px] flex items-center gap-2 text-[#C6A65B]">
+              <div className="ks-drawer__contacts">
+                <a
+                  href={`tel:${COMPANY_INFO.phone}`}
+                  className="ks-drawer__contact-link ks-drawer__contact-link--phone"
+                >
                   <Icon name="phone" className="ks-icon ks-icon--md" />
-                  Call: <strong className="font-numeric text-white">{COMPANY_INFO.displayPhone}</strong>
+                  <span>
+                    Call: <strong className="font-numeric">{COMPANY_INFO.displayPhone}</strong>
+                  </span>
                 </a>
                 <a
                   href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
@@ -192,10 +193,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] flex items-center gap-2 text-[#25D366]"
+                  className="ks-drawer__contact-link ks-drawer__contact-link--wa"
                 >
                   <Icon name="message-square" className="ks-icon ks-icon--md" />
-                  <strong className="font-semibold">Message on WhatsApp</strong>
+                  <span>Message on WhatsApp</span>
                 </a>
               </div>
 
@@ -209,7 +210,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     handleNavClick('contact');
                   }
                 }}
-                className="ks-btn ks-btn--gold w-full"
+                className="ks-btn ks-btn--gold ks-btn--full"
               >
                 Discuss Your Project
               </button>

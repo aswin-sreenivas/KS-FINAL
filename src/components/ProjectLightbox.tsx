@@ -8,22 +8,7 @@ import React, { useState, useEffect, useId, useRef } from 'react';
 import { ProjectItem } from '../data/company';
 import { getRoutePath } from '../types/app';
 import { useDialogBehavior } from '../hooks/useDialogBehavior';
-import {
-  X,
-  ChevronLeft,
-  ChevronRight,
-  Layers,
-  MapPin,
-  CheckCircle,
-  FileText,
-  ZoomIn,
-  ZoomOut,
-  RotateCcw,
-  ImageOff,
-  ArrowRight,
-  Compass,
-  UserCheck,
-} from 'lucide-react';
+import { Icon } from './Icon';
 
 interface ProjectLightboxProps {
   project: ProjectItem | null;
@@ -54,7 +39,6 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
     setImageError(false);
   }, [project?.id]);
 
-  // Arrow key navigation between projects
   useEffect(() => {
     if (!project) return;
     const handleArrowKeys = (event: KeyboardEvent) => {
@@ -100,10 +84,7 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
   };
 
   return (
-    <div
-      onClick={onClose}
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/85 flex items-start justify-center p-2.5 sm:p-6"
-    >
+    <div onClick={onClose} className="ks-modal-backdrop">
       <div
         ref={modalRef}
         role="dialog"
@@ -111,113 +92,84 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
         aria-labelledby={titleId}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="relative my-auto w-full max-w-6xl bg-[#F5F4EF] rounded-[3px] border border-[#292B27]/20 max-h-[94vh] flex flex-col shadow-2xl focus:outline-none"
+        className="ks-modal-panel ks-modal-panel--xl"
       >
-        {/* Top Header Bar */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3 bg-[#343A24] text-white border-b border-[#C6A65B]/20 shrink-0 gap-2">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs min-w-0">
-            <span className="uppercase tracking-widest text-[#C6A65B] font-semibold truncate">
-              Project Specification
-            </span>
-            <span className="text-white/30 hidden sm:inline" aria-hidden="true">|</span>
-            <span className="text-white/85 hidden sm:inline">
-              Status: <strong className="text-white font-medium">{project.status}</strong>
+        <header className="ks-modal-header">
+          <div className="ks-modal-header__meta">
+            <span className="ks-modal-header__tag">Project Specification</span>
+            <span aria-hidden="true">|</span>
+            <span>
+              {'Status: '}
+              <strong>{project.status}</strong>
             </span>
           </div>
 
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <div className="ks-lightbox-nav">
             {onNavigatePrev && (
               <button
                 type="button"
                 onClick={onNavigatePrev}
-                className="min-w-[44px] min-h-[44px] p-2 text-white/80 hover:text-white rounded-[2px] hover:bg-white/10 transition-colors flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A65B]"
+                className="ks-icon-btn"
                 title="Previous Project"
                 aria-label="Previous Project"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <Icon name="chevron-left" className="ks-icon ks-icon--lg" />
               </button>
             )}
             {onNavigateNext && (
               <button
                 type="button"
                 onClick={onNavigateNext}
-                className="min-w-[44px] min-h-[44px] p-2 text-white/80 hover:text-white rounded-[2px] hover:bg-white/10 transition-colors flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A65B]"
+                className="ks-icon-btn"
                 title="Next Project"
                 aria-label="Next Project"
               >
-                <ChevronRight className="w-5 h-5" />
+                <Icon name="chevron-right" className="ks-icon ks-icon--lg" />
               </button>
             )}
             <button
               type="button"
               onClick={onClose}
-              className="min-w-[44px] min-h-[44px] p-2 text-white/80 hover:text-white rounded-[2px] hover:bg-white/10 transition-colors ml-1 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A65B]"
+              className="ks-icon-btn"
               title="Close Modal"
               aria-label="Close project modal"
             >
-              <X className="w-5 h-5" />
+              <Icon name="x" className="ks-icon ks-icon--lg" />
             </button>
           </div>
-        </div>
+        </header>
 
-        {/* Modal Scrollable Body */}
-        <div className="overflow-y-auto flex-1 p-4 sm:p-6 space-y-6">
-          {/* Main Visual Display Area */}
+        <div className="ks-modal-body">
           {isBlueprintPlaceholder ? (
-            <div className="relative rounded-[2px] overflow-hidden bg-[#242918] border border-[#C6A65B]/30 min-h-[280px] sm:min-h-[340px] flex flex-col items-center justify-center text-center p-8 text-white">
-              {/* Architectural Blueprint Grid Pattern */}
-              <svg
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full opacity-15 pointer-events-none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <defs>
-                  <pattern id="blueprint-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-                    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#C6A65B" strokeWidth="0.75" />
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#blueprint-grid)" />
-              </svg>
-
-              <div className="relative z-10 max-w-md space-y-4">
-                <div className="w-14 h-14 mx-auto rounded-[2px] border border-[#C6A65B]/45 bg-[#343A24] flex items-center justify-center text-[#C6A65B]">
-                  <Compass className="w-7 h-7" />
+            <div className="ks-blueprint-placeholder">
+              <div className="ks-blueprint-placeholder__inner">
+                <div className="ks-blueprint-placeholder__icon">
+                  <Icon name="compass" className="ks-icon ks-icon--xl" />
                 </div>
-                <div className="space-y-1.5">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C6A65B] block">
+                <div className="ks-stack-sm">
+                  <span className="ks-kicker ks-kicker--light ks-kicker--compact">
                     Architectural Drawing Set
                   </span>
-                  <h4 className="text-xl sm:text-2xl font-heading font-semibold text-white">
-                    Plans available on request
-                  </h4>
-                  <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                  <h4 className="ks-heading-lg ks-heading-lg--light">Plans available on request</h4>
+                  <p className="ks-lead ks-lead--light">
                     Ground floor, upper floor, and room dimensional sheets for this Ponnani residential layout can be reviewed by contacting our engineering desk.
                   </p>
                 </div>
-                <div className="pt-2">
-                  <a
-                    href={getRoutePath('contact')}
-                    onClick={handleEnquireClick}
-                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#C6A65B] hover:bg-[#DECA8D] text-[#292B27] font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <span>Request Plans</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
+                <a
+                  href={getRoutePath('contact')}
+                  onClick={handleEnquireClick}
+                  className="ks-btn ks-btn--gold"
+                >
+                  <span>Request Plans</span>
+                  <Icon name="arrow-right" />
+                </a>
               </div>
             </div>
           ) : (
-            <div className="space-y-3">
-              {/* View Selection Tabs */}
+            <div className="ks-stack-sm">
               {drawingsList.length > 1 && (
-                <div
-                  role="tablist"
-                  aria-label="Project drawing sheets"
-                  className="flex flex-wrap items-center gap-2 pb-1 border-b border-[#292B27]/10"
-                >
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#77786F] mr-1">
-                    Views:
-                  </span>
+                <div role="tablist" aria-label="Project drawing sheets" className="ks-lightbox-tabs">
+                  <span className="ks-card__note">Views:</span>
                   {drawingsList.map((d, idx) => (
                     <button
                       key={`${project.id}-${d.label}-${idx}`}
@@ -229,27 +181,22 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
                         setZoomLevel(1);
                         setImageError(false);
                       }}
-                      className={`min-h-[44px] px-3.5 py-2 text-xs font-medium rounded-[2px] transition-colors flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24] ${
-                        safeIndex === idx
-                          ? 'bg-[#343A24] text-[#C6A65B] font-semibold'
-                          : 'bg-white text-[#4A4D46] hover:text-[#292B27] border border-[#292B27]/10'
-                      }`}
+                      className={`ks-lightbox-tab ${safeIndex === idx ? 'ks-lightbox-tab--active' : ''}`}
                     >
-                      <Layers className="w-3.5 h-3.5" />
+                      <Icon name="layers" className="ks-icon" />
                       <span>{d.label}</span>
                     </button>
                   ))}
                 </div>
               )}
 
-              {/* Interactive Image Frame */}
-              <div className="relative rounded-[2px] overflow-hidden bg-black/5 border border-[#292B27]/12 min-h-[280px] sm:min-h-[380px] h-[48vh] sm:h-[54vh] flex items-center justify-center">
-                <div className="w-full h-full overflow-auto flex p-2">
+              <figure className="ks-lightbox-stage">
+                <div className="ks-lightbox-scroll">
                   {imageError || !currentDrawing?.image ? (
-                    <div className="m-auto flex flex-col items-center justify-center text-center p-6 text-[#77786F] space-y-2">
-                      <ImageOff className="w-8 h-8 text-[#C6A65B]" />
-                      <p className="text-xs font-medium text-[#292B27]">Drawing Sheet Unavailable</p>
-                      <p className="text-[11px]">
+                    <div className="ks-media-fallback">
+                      <Icon name="image-off" className="ks-icon ks-icon--xl ks-icon--gold" />
+                      <p className="ks-heading-md">Drawing Sheet Unavailable</p>
+                      <p className="ks-card__note">
                         Please switch to another sheet or contact our office for full CAD documentation.
                       </p>
                     </div>
@@ -270,161 +217,131 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
                               maxHeight: zoomLevel > 1 ? 'none' : '50vh',
                             }
                       }
-                      className={`${
-                        zoomLevel === 1 ? 'max-h-[46vh] sm:max-h-[50vh] w-auto max-w-full' : 'h-auto'
-                      } object-contain rounded-[2px] select-none transition-all duration-150 m-auto`}
+                      className={`ks-lightbox-img ${zoomLevel === 1 ? 'ks-lightbox-img--fit' : ''}`.trim()}
                     />
                   )}
                 </div>
 
-                {/* Zoom Controls */}
-                <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 bg-[#343A24] p-1 rounded-[2px] border border-[#C6A65B]/30 text-white shadow-md">
+                <div className="ks-lightbox-zoom-bar">
                   <button
                     type="button"
                     onClick={handleZoomIn}
-                    className="min-w-[40px] min-h-[40px] flex items-center justify-center hover:text-[#C6A65B] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A65B]"
+                    className="ks-lightbox-zoom-btn"
                     title="Zoom In"
                     aria-label="Zoom In"
                   >
-                    <ZoomIn className="w-4 h-4" />
+                    <Icon name="zoom-in" className="ks-icon ks-icon--md" />
                   </button>
                   <button
                     type="button"
                     onClick={handleZoomOut}
-                    className="min-w-[40px] min-h-[40px] flex items-center justify-center hover:text-[#C6A65B] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A65B]"
+                    className="ks-lightbox-zoom-btn"
                     title="Zoom Out"
                     aria-label="Zoom Out"
                   >
-                    <ZoomOut className="w-4 h-4" />
+                    <Icon name="zoom-out" className="ks-icon ks-icon--md" />
                   </button>
                   {zoomLevel !== 1 && (
                     <button
                       type="button"
                       onClick={handleResetZoom}
-                      className="min-w-[40px] min-h-[40px] flex items-center justify-center hover:text-[#C6A65B] transition-colors border-l border-white/20 pl-1 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A65B]"
+                      className="ks-lightbox-zoom-btn"
                       title="Reset Zoom"
                       aria-label="Reset Zoom"
                     >
-                      <RotateCcw className="w-3.5 h-3.5" />
+                      <Icon name="rotate-ccw" className="ks-icon" />
                     </button>
                   )}
-                  <span className="text-[11px] font-numeric font-bold px-2 text-[#C6A65B]">
-                    {Math.round(zoomLevel * 100)}%
+                  <span className="font-numeric ks-lightbox-zoom-pct">
+                    {`${Math.round(zoomLevel * 100)}%`}
                   </span>
                 </div>
-              </div>
+              </figure>
 
-              {/* Visual caption */}
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs text-[#4A4D46] px-1 gap-1">
-                <span className="font-medium text-[#292B27]">
-                  {currentDrawing.caption || currentDrawing.label}
-                </span>
-                <span className="text-[#77786F] text-[11px]">
-                  Sheet <span className="font-numeric font-bold">{safeIndex + 1}</span> of{' '}
-                  <span className="font-numeric font-bold">{drawingsList.length}</span> · Ref:{' '}
-                  {project.id.toUpperCase()}
+              <div className="ks-lightbox-caption">
+                <strong>{currentDrawing.caption || currentDrawing.label}</strong>
+                <span className="ks-card__note">
+                  {`Sheet ${safeIndex + 1} of ${drawingsList.length} · Ref: ${project.id.toUpperCase()}`}
                 </span>
               </div>
             </div>
           )}
 
-          {/* Project Details Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-1">
-            {/* Main Project Description & Context */}
-            <div className="lg:col-span-8 space-y-4">
+          <div className="ks-split-12">
+            <div className="ks-col-8 ks-stack-sm">
               <div>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#C6A65B] tracking-wider uppercase mb-1">
-                  <span>{project.projectType}</span>
+                <p className="ks-card__meta">
+                  <span className="ks-card__type">{project.projectType}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="flex items-center gap-1 text-[#77786F]">
-                    <MapPin className="w-3.5 h-3.5 text-[#C6A65B]" />
+                  <span className="ks-card__loc">
+                    <Icon name="map-pin" className="ks-icon ks-icon--gold" />
                     {project.location}
                   </span>
-                </div>
-                <h3 id={titleId} className="text-2xl sm:text-3xl font-heading font-semibold text-[#343A24]">
+                </p>
+                <h3 id={titleId} className="ks-heading-lg">
                   {project.title}
                 </h3>
               </div>
 
-              <p className="text-sm text-[#4A4D46] leading-relaxed">
-                {project.description}
-              </p>
+              <p className="ks-lead">{project.description}</p>
 
-              {/* Subcontract details if present */}
               {project.subcontractDetails && (
-                <div className="p-4 bg-white rounded-[2px] border border-[#C6A65B]/40 space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#343A24]">
-                    <CheckCircle className="w-4 h-4 text-[#C6A65B]" />
+                <div className="ks-subcontract-box">
+                  <div className="ks-subcontract-box__title">
+                    <Icon name="check-circle" className="ks-icon ks-icon--md ks-icon--gold" />
                     <span>Documented Subcontract Certification</span>
                   </div>
-                  <p className="text-xs text-[#4A4D46] leading-relaxed">
-                    {project.subcontractDetails.mainContractorNotes}
+                  <p>{project.subcontractDetails.mainContractorNotes}</p>
+                  <p className="ks-card__note">
+                    {`Issuing Authority: ${project.subcontractDetails.certifyingAuthority} · Date of Issue: ${project.subcontractDetails.certificationDate}`}
                   </p>
-                  <div className="text-[11px] text-[#77786F] pt-1 border-t border-[#292B27]/8 flex flex-wrap gap-4">
-                    <span>
-                      Issuing Authority: <strong>{project.subcontractDetails.certifyingAuthority}</strong>
-                    </span>
-                    <span>
-                      Date of Issue: <strong>{project.subcontractDetails.certificationDate}</strong>
-                    </span>
-                  </div>
                 </div>
               )}
             </div>
 
-            {/* Sidebar Metadata */}
-            <div className="lg:col-span-4 space-y-4 bg-white p-5 rounded-[2px] border border-[#292B27]/10 text-xs">
-              {/* Client Attribution Block */}
+            <aside className="ks-col-4 ks-lightbox-sidebar" aria-label="Project Specifications">
               <div>
-                <h4 className="font-semibold text-[#343A24] uppercase tracking-wider text-[11px] mb-2 pb-1 border-b border-[#292B27]/10 font-heading flex items-center gap-1.5">
-                  <UserCheck className="w-3.5 h-3.5 text-[#C6A65B]" />
+                <h4 className="ks-lightbox-section-title">
+                  <Icon name="user-check" className="ks-icon ks-icon--gold" />
                   <span>Client Details</span>
                 </h4>
-                <div className="space-y-1.5 text-xs">
-                  <div className="font-semibold text-[#292B27]">{project.client.name}</div>
+                <div className="ks-stack-sm">
+                  <strong>{project.client.name}</strong>
                   {project.client.contactPerson && (
-                    <div className="text-[#4A4D46]">{project.client.contactPerson}</div>
+                    <span className="ks-body-copy">{project.client.contactPerson}</span>
                   )}
-                  <div className="text-[11px] text-[#9B7E38] font-medium">
-                    {project.client.sector}
-                  </div>
-                  <p className="text-[11px] text-[#595B53] leading-relaxed pt-0.5">
-                    {project.client.engagementScope}
-                  </p>
+                  <span className="ks-record-accent">{project.client.sector}</span>
+                  <p className="ks-card__note">{project.client.engagementScope}</p>
                 </div>
               </div>
 
               {project.areaDetails && project.areaDetails.length > 0 && (
                 <div>
-                  <h4 className="font-semibold text-[#343A24] uppercase tracking-wider text-[11px] mb-2 pb-1 border-b border-[#292B27]/10 font-heading">
-                    Floor Area Specifications
-                  </h4>
-                  <div className="space-y-1.5">
+                  <h4 className="ks-lightbox-section-title">Floor Area Specifications</h4>
+                  <dl>
                     {project.areaDetails.map((item, idx) => (
-                      <div key={idx} className="flex justify-between items-center py-1 border-b border-[#292B27]/5">
-                        <span className="text-[#77786F]">{item.label}:</span>
-                        <span className="font-numeric font-bold text-[#292B27]">{item.area}</span>
+                      <div key={idx} className="ks-spec-row">
+                        <dt className="ks-card__note">{`${item.label}:`}</dt>
+                        <dd className="font-numeric">{item.area}</dd>
                       </div>
                     ))}
                     {project.totalArea && (
-                      <div className="flex justify-between items-center pt-2 font-semibold text-[#343A24]">
-                        <span>Total Built-up:</span>
-                        <span className="font-numeric text-[#C6A65B] font-bold">{project.totalArea}</span>
+                      <div className="ks-spec-row ks-spec-row--total">
+                        <dt>Total Built-up:</dt>
+                        <dd className="font-numeric">{project.totalArea}</dd>
                       </div>
                     )}
-                  </div>
+                  </dl>
                 </div>
               )}
 
               {project.availableMaterials && project.availableMaterials.length > 0 && (
                 <div>
-                  <h4 className="font-semibold text-[#343A24] uppercase tracking-wider text-[11px] mb-2 pb-1 border-b border-[#292B27]/10 font-heading">
-                    Documented Materials
-                  </h4>
-                  <ul className="space-y-1.5">
+                  <h4 className="ks-lightbox-section-title">Documented Materials</h4>
+                  <ul className="ks-values-list">
                     {project.availableMaterials.map((mat, idx) => (
-                      <li key={idx} className="flex items-center gap-2 text-[#4A4D46]">
-                        <FileText className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
+                      <li key={idx} className="ks-values-list__item">
+                        <Icon name="file-text" className="ks-icon ks-icon--gold" />
                         <span>{mat}</span>
                       </li>
                     ))}
@@ -432,24 +349,20 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
                 </div>
               )}
 
-              <div className="pt-2 space-y-2">
+              <div className="ks-stack-sm">
                 <a
                   href={getRoutePath('contact')}
                   onClick={handleEnquireClick}
-                  className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#343A24] hover:bg-[#242918] text-[#C6A65B] text-center font-semibold uppercase tracking-wider rounded-[3px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+                  className="ks-btn ks-btn--olive ks-btn--full"
                 >
                   <span>{isBlueprintPlaceholder ? 'Request Plans' : 'Enquire about this project'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <Icon name="arrow-right" />
                 </a>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="min-h-[44px] w-full py-2.5 px-4 bg-[#F5F4EF] hover:bg-[#ECEAE2] text-[#292B27] border border-[#292B27]/12 text-center font-medium uppercase tracking-wider rounded-[3px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
-                >
+                <button type="button" onClick={onClose} className="ks-btn ks-btn--subtle ks-btn--full">
                   Close Preview
                 </button>
               </div>
-            </div>
+            </aside>
           </div>
         </div>
       </div>

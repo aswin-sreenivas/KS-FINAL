@@ -13,14 +13,7 @@ import {
 } from '../config/site';
 import { ServiceCategory } from '../types/app';
 import { saveStoredEnquiry } from '../utils/storage';
-import {
-  Send,
-  CheckCircle2,
-  AlertCircle,
-  Phone,
-  MessageSquare,
-  Loader2,
-} from 'lucide-react';
+import { Icon } from './Icon';
 
 interface ContactFormProps {
   defaultService?: ServiceCategory | '';
@@ -167,7 +160,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       return;
     }
 
-    // Silent spam trap for automated bots filling hidden honeypot field
     if (honeypot.trim().length > 0) {
       setReferenceId(`KSA-${Date.now().toString().slice(-6)}`);
       setSubmissionSuccess(true);
@@ -278,39 +270,35 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
   if (submissionSuccess) {
     return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="bg-white p-6 sm:p-8 rounded-[2px] border border-[#292B27]/12 text-center space-y-4"
-      >
-        <div className="w-12 h-12 bg-[#343A24] text-[#C6A65B] rounded-[2px] mx-auto flex items-center justify-center">
-          <CheckCircle2 className="w-6 h-6" />
+      <div role="status" aria-live="polite" className="ks-form-success">
+        <div className="ks-form-success__badge">
+          <Icon name="check-circle" className="ks-icon ks-icon--lg" />
         </div>
         <div>
-          <h3 className="text-2xl font-heading font-semibold text-[#343A24]">
-            Enquiry Submitted
-          </h3>
-          <p className="text-xs text-[#77786F] mt-1">
-            Reference Number:{' '}
-            <span className="font-numeric font-bold text-[#292B27] bg-[#F5F4EF] px-2 py-0.5 rounded-[2px]">
-              {referenceId}
-            </span>
+          <h3 className="ks-heading-md">Enquiry Submitted</h3>
+          <p className="ks-form-success__ref">
+            {'Reference Number: '}
+            <span className="font-numeric ks-form-success__code">{referenceId}</span>
           </p>
         </div>
-        <p className="text-xs sm:text-sm text-[#4A4D46] max-w-md mx-auto leading-relaxed">
-          Thank you, <strong>{formData.fullName}</strong>. Your enquiry regarding{' '}
-          <strong>{formData.serviceRequired}</strong> at{' '}
-          <strong>{formData.projectLocation}</strong> has been logged. For fastest response from our engineering desk, you can also send these details directly on WhatsApp.
+        <p className="ks-form-success__copy">
+          {'Thank you, '}
+          <strong>{formData.fullName}</strong>
+          {'. Your enquiry regarding '}
+          <strong>{formData.serviceRequired}</strong>
+          {' at '}
+          <strong>{formData.projectLocation}</strong>
+          {' has been logged. For fastest response from our engineering desk, you can also send these details directly on WhatsApp.'}
         </p>
 
-        <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+        <div className="ks-form-actions ks-form-actions--row">
           <a
             href={buildWhatsAppUrl(referenceId)}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#25D366] text-[#17211B] hover:bg-[#20bd5a] rounded-[3px] font-semibold text-xs uppercase tracking-wider transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+            className="ks-btn ks-btn--wa"
           >
-            <MessageSquare className="w-4 h-4" />
+            <Icon name="message-square" className="ks-icon ks-icon--md" />
             <span>Send via WhatsApp</span>
           </a>
           <button
@@ -328,7 +316,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                 message: '',
               });
             }}
-            className="min-h-[44px] px-5 py-2.5 bg-[#F5F4EF] text-[#292B27] rounded-[3px] font-medium text-xs uppercase tracking-wider hover:bg-[#ECEAE2] transition-colors border border-[#292B27]/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+            className="ks-btn ks-btn--subtle"
           >
             Submit Another Enquiry
           </button>
@@ -345,8 +333,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   const messageId = `${formIdPrefix}-message`;
 
   return (
-    <form onSubmit={handleSubmit} noValidate className={`space-y-4 ${className}`}>
-      {/* Honeypot anti-spam trap */}
+    <form onSubmit={handleSubmit} noValidate className={`ks-form-grid ${className}`.trim()}>
       <input
         name="_gotcha"
         type="text"
@@ -355,37 +342,31 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         autoComplete="new-password"
         value={honeypot}
         onChange={(e) => setHoneypot(e.target.value)}
-        className="sr-only pointer-events-none"
+        className="ks-sr-only"
       />
 
       {submitError && (
-        <div
-          role="alert"
-          className="p-3.5 bg-red-50 border border-red-200 rounded-[2px] text-xs text-red-800 space-y-2.5"
-        >
-          <div className="flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-700" />
+        <div role="alert" className="ks-alert">
+          <div className="ks-alert__row">
+            <Icon name="alert-circle" className="ks-icon ks-icon--md ks-icon--danger" />
             <span>{submitError}</span>
           </div>
           <a
             href={buildWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#343A24] text-[#C6A65B] rounded-[3px] font-semibold text-xs uppercase tracking-wider hover:bg-[#242918] transition-colors"
+            className="ks-btn ks-btn--olive"
           >
-            <MessageSquare className="w-3.5 h-3.5" />
+            <Icon name="message-square" className="ks-icon" />
             <span>Send via WhatsApp Instead</span>
           </a>
         </div>
       )}
 
-      {/* Full Name */}
-      <div>
-        <label
-          htmlFor={fullNameId}
-          className="block text-xs font-semibold uppercase tracking-wider text-[#343A24] mb-1"
-        >
-          Full Name <span className="text-red-700" aria-hidden="true">*</span>
+      <div className="ks-field">
+        <label htmlFor={fullNameId} className="ks-label">
+          {'Full Name '}
+          <span className="ks-required-mark" aria-hidden="true">*</span>
         </label>
         <input
           id={fullNameId}
@@ -399,26 +380,22 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           value={formData.fullName}
           onChange={(e) => updateField('fullName', e.target.value)}
           placeholder="Enter your full name"
-          className={`w-full min-h-[44px] px-3.5 py-2.5 bg-white border rounded-[3px] text-base sm:text-sm text-[#292B27] placeholder:text-black/35 focus:outline-none focus:ring-1 focus:ring-[#343A24] focus:border-[#343A24] transition-colors ${
-            errors.fullName ? 'border-red-600 bg-red-50/20' : 'border-[#292B27]/18'
-          }`}
+          className={`ks-input ${errors.fullName ? 'ks-input--error' : ''}`.trim()}
         />
         {errors.fullName && (
-          <p id={`${fullNameId}-error`} role="alert" className="text-red-700 text-xs mt-1 flex items-center gap-1">
-            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+          <p id={`${fullNameId}-error`} role="alert" className="ks-field-error">
+            <Icon name="alert-circle" className="ks-icon" />
             {errors.fullName}
           </p>
         )}
       </div>
 
-      {/* Phone & Email Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label
-            htmlFor={phoneId}
-            className="block text-xs font-semibold uppercase tracking-wider text-[#343A24] mb-1"
-          >
-            Phone Number <span className="text-red-700" aria-hidden="true">*</span>
+      <fieldset className="ks-form-grid ks-form-grid--2">
+        <legend className="ks-sr-only">Contact Details</legend>
+        <div className="ks-field">
+          <label htmlFor={phoneId} className="ks-label">
+            {'Phone Number '}
+            <span className="ks-required-mark" aria-hidden="true">*</span>
           </label>
           <input
             id={phoneId}
@@ -432,24 +409,20 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             value={formData.phone}
             onChange={(e) => updateField('phone', e.target.value)}
             placeholder={COMPANY_INFO.displayPhone}
-            className={`w-full min-h-[44px] px-3.5 py-2.5 bg-white border rounded-[3px] text-base sm:text-sm text-[#292B27] placeholder:text-black/35 focus:outline-none focus:ring-1 focus:ring-[#343A24] focus:border-[#343A24] transition-colors ${
-              errors.phone ? 'border-red-600 bg-red-50/20' : 'border-[#292B27]/18'
-            }`}
+            className={`ks-input ${errors.phone ? 'ks-input--error' : ''}`.trim()}
           />
           {errors.phone && (
-            <p id={`${phoneId}-error`} role="alert" className="text-red-700 text-xs mt-1 flex items-center gap-1">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <p id={`${phoneId}-error`} role="alert" className="ks-field-error">
+              <Icon name="alert-circle" className="ks-icon" />
               {errors.phone}
             </p>
           )}
         </div>
 
-        <div>
-          <label
-            htmlFor={emailId}
-            className="block text-xs font-semibold uppercase tracking-wider text-[#343A24] mb-1"
-          >
-            Email Address <span className="text-red-700" aria-hidden="true">*</span>
+        <div className="ks-field">
+          <label htmlFor={emailId} className="ks-label">
+            {'Email Address '}
+            <span className="ks-required-mark" aria-hidden="true">*</span>
           </label>
           <input
             id={emailId}
@@ -463,26 +436,21 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             value={formData.email}
             onChange={(e) => updateField('email', e.target.value)}
             placeholder="name@domain.com"
-            className={`w-full min-h-[44px] px-3.5 py-2.5 bg-white border rounded-[3px] text-base sm:text-sm text-[#292B27] placeholder:text-black/35 focus:outline-none focus:ring-1 focus:ring-[#343A24] focus:border-[#343A24] transition-colors ${
-              errors.email ? 'border-red-600 bg-red-50/20' : 'border-[#292B27]/18'
-            }`}
+            className={`ks-input ${errors.email ? 'ks-input--error' : ''}`.trim()}
           />
           {errors.email && (
-            <p id={`${emailId}-error`} role="alert" className="text-red-700 text-xs mt-1 flex items-center gap-1">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <p id={`${emailId}-error`} role="alert" className="ks-field-error">
+              <Icon name="alert-circle" className="ks-icon" />
               {errors.email}
             </p>
           )}
         </div>
-      </div>
+      </fieldset>
 
-      {/* Service Required: Construction, Survey */}
-      <div>
-        <label
-          htmlFor={serviceId}
-          className="block text-xs font-semibold uppercase tracking-wider text-[#343A24] mb-1"
-        >
-          Service Required <span className="text-red-700" aria-hidden="true">*</span>
+      <div className="ks-field">
+        <label htmlFor={serviceId} className="ks-label">
+          {'Service Required '}
+          <span className="ks-required-mark" aria-hidden="true">*</span>
         </label>
         <select
           id={serviceId}
@@ -493,29 +461,24 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           aria-describedby={errors.serviceRequired ? `${serviceId}-error` : undefined}
           value={formData.serviceRequired}
           onChange={(e) => updateField('serviceRequired', e.target.value as ServiceCategory | '')}
-          className={`w-full min-h-[44px] px-3.5 py-2.5 bg-white border rounded-[3px] text-base sm:text-sm text-[#292B27] focus:outline-none focus:ring-1 focus:ring-[#343A24] focus:border-[#343A24] transition-colors ${
-            errors.serviceRequired ? 'border-red-600 bg-red-50/20' : 'border-[#292B27]/18'
-          }`}
+          className={`ks-input ${errors.serviceRequired ? 'ks-input--error' : ''}`.trim()}
         >
           <option value="">Select Service (Construction / Survey)</option>
-          <option value="Construction">Construction (Building & RCC Structural Works)</option>
-          <option value="Survey">Survey (Plot Boundary, Topography & Baselines)</option>
+          <option value="Construction">Construction (Building &amp; RCC Structural Works)</option>
+          <option value="Survey">Survey (Plot Boundary, Topography &amp; Baselines)</option>
         </select>
         {errors.serviceRequired && (
-          <p id={`${serviceId}-error`} role="alert" className="text-red-700 text-xs mt-1 flex items-center gap-1">
-            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+          <p id={`${serviceId}-error`} role="alert" className="ks-field-error">
+            <Icon name="alert-circle" className="ks-icon" />
             {errors.serviceRequired}
           </p>
         )}
       </div>
 
-      {/* Project Location */}
-      <div>
-        <label
-          htmlFor={locationId}
-          className="block text-xs font-semibold uppercase tracking-wider text-[#343A24] mb-1"
-        >
-          Project Location <span className="text-red-700" aria-hidden="true">*</span>
+      <div className="ks-field">
+        <label htmlFor={locationId} className="ks-label">
+          {'Project Location '}
+          <span className="ks-required-mark" aria-hidden="true">*</span>
         </label>
         <input
           id={locationId}
@@ -528,25 +491,20 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           value={formData.projectLocation}
           onChange={(e) => updateField('projectLocation', e.target.value)}
           placeholder="e.g. Feroke, Calicut / Kozhikode"
-          className={`w-full min-h-[44px] px-3.5 py-2.5 bg-white border rounded-[3px] text-base sm:text-sm text-[#292B27] placeholder:text-black/35 focus:outline-none focus:ring-1 focus:ring-[#343A24] focus:border-[#343A24] transition-colors ${
-            errors.projectLocation ? 'border-red-600 bg-red-50/20' : 'border-[#292B27]/18'
-          }`}
+          className={`ks-input ${errors.projectLocation ? 'ks-input--error' : ''}`.trim()}
         />
         {errors.projectLocation && (
-          <p id={`${locationId}-error`} role="alert" className="text-red-700 text-xs mt-1 flex items-center gap-1">
-            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+          <p id={`${locationId}-error`} role="alert" className="ks-field-error">
+            <Icon name="alert-circle" className="ks-icon" />
             {errors.projectLocation}
           </p>
         )}
       </div>
 
-      {/* Project Details */}
-      <div>
-        <label
-          htmlFor={messageId}
-          className="block text-xs font-semibold uppercase tracking-wider text-[#343A24] mb-1"
-        >
-          Project Details <span className="text-red-700" aria-hidden="true">*</span>
+      <div className="ks-field">
+        <label htmlFor={messageId} className="ks-label">
+          {'Project Details '}
+          <span className="ks-required-mark" aria-hidden="true">*</span>
         </label>
         <textarea
           id={messageId}
@@ -560,34 +518,27 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           value={formData.message}
           onChange={(e) => updateField('message', e.target.value)}
           placeholder="Describe plot size, proposed floors, structural scope, or surveying requirements (min. 10 characters)..."
-          className={`w-full px-3.5 py-2.5 bg-white border rounded-[3px] text-base sm:text-sm text-[#292B27] placeholder:text-black/35 focus:outline-none focus:ring-1 focus:ring-[#343A24] focus:border-[#343A24] transition-colors resize-y ${
-            errors.message ? 'border-red-600 bg-red-50/20' : 'border-[#292B27]/18'
-          }`}
+          className={`ks-input ks-input--textarea ${errors.message ? 'ks-input--error' : ''}`.trim()}
         />
         {errors.message && (
-          <p id={`${messageId}-error`} role="alert" className="text-red-700 text-xs mt-1 flex items-center gap-1">
-            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+          <p id={`${messageId}-error`} role="alert" className="ks-field-error">
+            <Icon name="alert-circle" className="ks-icon" />
             {errors.message}
           </p>
         )}
       </div>
 
-      {/* Submit Action & Instant WhatsApp Alternative */}
-      <div className="flex flex-col sm:flex-row gap-3 pt-1">
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="flex-1 min-h-[44px] py-3 px-6 bg-[#343A24] text-[#C6A65B] hover:bg-[#242918] font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors duration-150 flex items-center justify-center gap-2 disabled:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
-        >
+      <div className="ks-form-actions ks-form-actions--row">
+        <button type="submit" disabled={isSubmitting} className="ks-btn ks-btn--olive ks-btn--grow">
           {isSubmitting ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin text-[#C6A65B]" />
+              <Icon name="loader" className="ks-icon ks-icon--md ks-icon--spin ks-icon--gold" />
               <span>Submitting Enquiry...</span>
             </>
           ) : (
             <>
               <span>Submit Enquiry</span>
-              <Send className="w-4 h-4" />
+              <Icon name="send" className="ks-icon ks-icon--md" />
             </>
           )}
         </button>
@@ -596,22 +547,20 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           href={buildWhatsAppUrl()}
           target="_blank"
           rel="noopener noreferrer"
-          className="min-h-[44px] py-3 px-5 bg-[#F5F4EF] hover:bg-[#ECEAE2] text-[#292B27] border border-[#292B27]/18 font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors duration-150 flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+          className="ks-btn ks-btn--subtle"
         >
-          <MessageSquare className="w-4 h-4 text-[#25D366]" />
+          <Icon name="message-square" className="ks-icon ks-icon--md ks-icon--wa" />
           <span>Send via WhatsApp</span>
         </a>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#77786F] pt-1">
+      <div className="ks-form-footnote">
         <span>Office: Feroke, Calicut</span>
-        <a
-          href={`tel:${COMPANY_INFO.phone}`}
-          className="min-h-[44px] inline-flex items-center gap-1.5 text-[#343A24] hover:text-[#C6A65B] font-medium"
-        >
-          <Phone className="w-3.5 h-3.5 text-[#C6A65B]" />
+        <a href={`tel:${COMPANY_INFO.phone}`} className="ks-form-phone">
+          <Icon name="phone" className="ks-icon ks-icon--gold" />
           <span>
-            Call: <strong className="font-numeric">{COMPANY_INFO.displayPhone}</strong>
+            {'Call: '}
+            <strong className="font-numeric">{COMPANY_INFO.displayPhone}</strong>
           </span>
         </a>
       </div>
